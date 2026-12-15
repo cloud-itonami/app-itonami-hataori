@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-hataori
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hataorigarmentloom.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-hataori")
+  (:iri-base "https://itonami.cloud/ns/hataori-garment-loom#")
+
+  (class :hataori-garment-loom/FabricCuttingPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:hataori-garment-loom/DomainGovernedArtifact])
+    (:primary-key :hataori-garment-loom/entityId)
+    (:required [:hataori-garment-loom/entityId :hataori-garment-loom/fabricType :hataori-garment-loom/markerEfficiencyPercent :hataori-garment-loom/cutQuantity :hataori-garment-loom/cuttingDate :hataori-garment-loom/isApproved])
+    (:invariant "Every finished lot must carry a fair-labor provenance score >= 85 before certification; gate G9 blocks dispatch otherwise.")
+    (:meaning "governance"))
+
+  (class :hataori-garment-loom/GarmentAssemblyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:hataori-garment-loom/DomainGovernedArtifact])
+    (:primary-key :hataori-garment-loom/entityId)
+    (:required [:hataori-garment-loom/entityId :hataori-garment-loom/stitchCount :hataori-garment-loom/operatorId :hataori-garment-loom/fairLaborVerified :hataori-garment-loom/assemblyDate :hataori-garment-loom/needleDetectResult])
+    (:invariant "A cutting plan cannot be approved unless marker efficiency >= 82% and cut quantity matches the grading spec size run.")
+    (:meaning "attestation"))
+
+  (class :hataori-garment-loom/QualityInspectionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:hataori-garment-loom/DomainGovernedArtifact])
+    (:primary-key :hataori-garment-loom/entityId)
+    (:required [:hataori-garment-loom/entityId :hataori-garment-loom/defectCount :hataori-garment-loom/inspectionType :hataori-garment-loom/passRatePercent :hataori-garment-loom/inspectionDate :hataori-garment-loom/isNeedleDetectPassed])
+    (:invariant "Assembly records must include operatorId and fairLaborVerified=true before linking to inspection; unverified records are rejected.")
+    (:meaning "production"))
+
+  (class :hataori-garment-loom/FinishedLotAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:hataori-garment-loom/DomainGovernedArtifact])
+    (:primary-key :hataori-garment-loom/entityId)
+    (:required [:hataori-garment-loom/entityId :hataori-garment-loom/lotIdentifier :hataori-garment-loom/totalUnits :hataori-garment-loom/fairLaborProvenanceScore :hataori-garment-loom/attestationDate :hataori-garment-loom/isCertified])
+    (:invariant "Needle-detect must pass (isNeedleDetectPassed=true) for any record to contribute to lot attestation; metal fragments block certification.")
+    (:meaning "quality"))
+
+  (class :hataori-garment-loom/PatternGradingSpec
+    (:extends [:kotoba/Resource])
+    (:implements [:hataori-garment-loom/DomainGovernedArtifact])
+    (:primary-key :hataori-garment-loom/entityId)
+    (:required [:hataori-garment-loom/entityId :hataori-garment-loom/baseSize :hataori-garment-loom/sizeRange :hataori-garment-loom/gradingToleranceMm :hataori-garment-loom/specDate :hataori-garment-loom/isActive])
+    (:invariant "Lot attestation requires all linked inspection records to have passRatePercent >= 95% and fairLaborProvenanceScore >= 85.")
+    (:meaning "certification"))
+
+  (class :hataori-garment-loom/FinishingPackingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:hataori-garment-loom/DomainGovernedArtifact])
+    (:primary-key :hataori-garment-loom/entityId)
+    (:required [:hataori-garment-loom/entityId :hataori-garment-loom/pressMethod :hataori-garment-loom/packQuantity :hataori-garment-loom/packingDate :hataori-garment-loom/fairLaborLabelApplied :hataori-garment-loom/dispatchReady])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Record tracking finishing operations (pressing, labeling) and packing details for dispatched garments."))
+
+  (relation :hataori-garment-loom/gradingSpecToCuttingPlan
+    (:from :hataori-garment-loom/PatternGradingSpec)
+    (:to :hataori-garment-loom/FabricCuttingPlan)
+    (:foreign-key :hataori-garment-loom/entityId))
+
+  (relation :hataori-garment-loom/cuttingPlanToAssemblyRecord
+    (:from :hataori-garment-loom/FabricCuttingPlan)
+    (:to :hataori-garment-loom/GarmentAssemblyRecord)
+    (:foreign-key :hataori-garment-loom/entityId))
+
+  (relation :hataori-garment-loom/assemblyRecordToInspectionRecord
+    (:from :hataori-garment-loom/GarmentAssemblyRecord)
+    (:to :hataori-garment-loom/QualityInspectionRecord)
+    (:foreign-key :hataori-garment-loom/entityId))
+
+  (relation :hataori-garment-loom/inspectionRecordToLotAttestation
+    (:from :hataori-garment-loom/QualityInspectionRecord)
+    (:to :hataori-garment-loom/FinishedLotAttestation)
+    (:foreign-key :hataori-garment-loom/entityId))
+
+  (relation :hataori-garment-loom/lotAttestationToFinishingRecord
+    (:from :hataori-garment-loom/FinishedLotAttestation)
+    (:to :hataori-garment-loom/FinishingPackingRecord)
+    (:foreign-key :hataori-garment-loom/entityId))
+
+  (action :hataori-garment-loom/approve-cutting-plan
+    (:target :hataori-garment-loom/FabricCuttingPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a fabric cutting plan after marker efficiency and cut quantity validation."))
+
+  (action :hataori-garment-loom/verify-fair-labor-assembly
+    (:target :hataori-garment-loom/GarmentAssemblyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verify fair-labor provenance for a garment assembly record against operator wage compliance."))
+
+  (action :hataori-garment-loom/pass-quality-inspection
+    (:target :hataori-garment-loom/QualityInspectionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a quality inspection record as passed when defect count and needle-detect results meet thresholds."))
+
+  (action :hataori-garment-loom/certify-finished-lot
+    (:target :hataori-garment-loom/FinishedLotAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue a fair-labor certification for a finished lot when provenance score exceeds gate G9 threshold."))
+
+  (action :hataori-garment-loom/dispatch-packed-lot
+    (:target :hataori-garment-loom/FinishingPackingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a finishing and packing record as dispatch-ready after fair-labor label verification."))
+
+)
