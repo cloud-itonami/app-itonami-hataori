@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hataori-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiHataori",
+  "ontologySha256": "1dd3317dce0e6a404ee20931de8243d30f7389f16c1b88c0afa5d64d13f33818",
+  "ontologyMetadataSha256": "69fd69141f4320c94fc60e9f5983c9acb77fab45c96039a2913921c05dea928d",
+  "sdkTreeSha256": "2ec04b487e3c4c275bf3ecc0bc5b646215aeef9f1b0bf03b91c42b953c0744fc",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "0954cc3ac344eb70e641b2afee1cc280b30173707b91d5adbca26422a7da78cb"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2ab8f06f7fba8de33ccd9e07e40ae2568f8224fcb45e4b632684211c5338e20b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f4933abb40a5716d05aab2e1de1bb9144fad35bb103a9b3962de5c9b6e4269cb"
+    },
+    {
+      "path": "sdk/ontology/actions/approveCuttingPlan.ts",
+      "sha256": "4a706094fa9901fe7ea28e9898d948805a8893c624c744c5531f138b6d82fca8"
+    },
+    {
+      "path": "sdk/ontology/actions/certifyFinishedLot.ts",
+      "sha256": "9c931a5c6620486fff28f4436869d447375b4fc6cd4b3bc8ab1290962e12fd5f"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchPackedLot.ts",
+      "sha256": "9faa3611a057e34ace8908236c601ddc9858fae523c6af8e1ad4d9df1176f04f"
+    },
+    {
+      "path": "sdk/ontology/actions/passQualityInspection.ts",
+      "sha256": "9dfaa848d0f010da9ea07ba6140626acc10e7aa65e09240cd0927dcf692df5d1"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyFairLaborAssembly.ts",
+      "sha256": "8065787aa8c64564fdcdb5951b8e751b514d549cdf8a7203ec3853050ed92454"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6609bef653bb83d983a1244956f41c9985d96a6628553ab16ca3247685938f55"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a207f155294775622802ff79ff548f79d90409e0d371f02d2e7d457944697b47"
+    },
+    {
+      "path": "sdk/ontology/objects/FabricCuttingPlan.ts",
+      "sha256": "d8491daa20eefd7506868afee03b153adab7d4d057125bd3cbba907d588ad61b"
+    },
+    {
+      "path": "sdk/ontology/objects/FinishedLotAttestation.ts",
+      "sha256": "42a8580b1b7b5e5f63099f1abee807b40e763973ec907db8767c9a2fcace9ad1"
+    },
+    {
+      "path": "sdk/ontology/objects/FinishingPackingRecord.ts",
+      "sha256": "85e1b8bd3e7515bce526438eb9153eaac2fcc59e3d80d5f5a065113bce2b7f2e"
+    },
+    {
+      "path": "sdk/ontology/objects/GarmentAssemblyRecord.ts",
+      "sha256": "e46baaccedf2dc14083f11df7efd265f43b4bcb45c75f054e58ded5fb4dd9c54"
+    },
+    {
+      "path": "sdk/ontology/objects/PatternGradingSpec.ts",
+      "sha256": "32ddada215a48ddc60f7e8e6e0287609a51607526a173d708f465fd5f49b2491"
+    },
+    {
+      "path": "sdk/ontology/objects/QualityInspectionRecord.ts",
+      "sha256": "506ff92042f77b57f569286de81359c2d1cb9dbfc4320c236e84f6194b857051"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
