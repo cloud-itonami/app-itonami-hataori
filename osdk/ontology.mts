@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,142 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-hataori under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objFabricCuttingPlan = defineObject({
-  apiName: "FabricCuttingPlan",
-  displayName: "Fabric Cutting Plan",
-  pluralDisplayName: "Fabric Cutting Plans",
-  description: "A cutting plan record specifying fabric layouts, marker efficiency, and cut quantities for a production run.",
+export const objPatternGradingSpec = defineObject({
+  apiName: "PatternGradingSpec",
+  displayName: "Pattern Grading Specification",
+  pluralDisplayName: "Pattern Grading Specifications",
+  description: "A graded pattern specification defining size runs and measurement tolerances for a garment style.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    fabricType: str(),
-    markerEfficiencyPercent: dbl(),
+    styleCode: str(),
+    sizeRun: str(),
+    gradingToleranceMm: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objFabricCuttingPlan = defineObject({
+  apiName: "FabricCuttingPlan",
+  displayName: "Fabric Cutting Plan",
+  pluralDisplayName: "Fabric Cutting Plans",
+  description: "A cutting plan derived from a graded pattern, specifying marker layout, fabric consumption, and cut quantities.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    markerLayoutId: str(),
+    fabricConsumptionMeters: dbl(),
     cutQuantity: int(),
-    cuttingDate: ts(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    cuttingApproved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +179,23 @@ export const objGarmentAssemblyRecord = defineObject({
   apiName: "GarmentAssemblyRecord",
   displayName: "Garment Assembly Record",
   pluralDisplayName: "Garment Assembly Records",
-  description: "Assembly record tracking stitch operations, operator assignments, and fair-labor compliance for a garment unit.",
+  description: "A record of garment assembly including operator identity, fair-labor verification, and stitch count.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    stitchCount: int(),
     operatorId: str(),
+    stitchCount: int(),
     fairLaborVerified: bool(),
-    assemblyDate: ts(),
-    needleDetectResult: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    assemblyTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,69 +205,23 @@ export const objQualityInspectionRecord = defineObject({
   apiName: "QualityInspectionRecord",
   displayName: "Quality Inspection Record",
   pluralDisplayName: "Quality Inspection Records",
-  description: "QC inspection record capturing defect findings, needle-detect results, and pass/fail disposition.",
+  description: "A needle-detect and visual quality inspection record for a finished garment unit.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    needleDetectResult: str(),
     defectCount: int(),
-    inspectionType: str(),
-    passRatePercent: dbl(),
-    inspectionDate: ts(),
-    isNeedleDetectPassed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objFinishedLotAttestation = defineObject({
-  apiName: "FinishedLotAttestation",
-  displayName: "Finished Lot Attestation",
-  pluralDisplayName: "Finished Lot Attestations",
-  description: "Attestation record certifying that a finished lot meets fair-labor and quality standards before dispatch.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    lotIdentifier: str(),
-    totalUnits: int(),
-    fairLaborProvenanceScore: dbl(),
-    attestationDate: ts(),
-    isCertified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objPatternGradingSpec = defineObject({
-  apiName: "PatternGradingSpec",
-  displayName: "Pattern Grading Specification",
-  pluralDisplayName: "Pattern Grading Specifications",
-  description: "Pattern grading specification defining size runs, grading rules, and measurement tolerances.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    baseSize: str(),
-    sizeRange: str(),
-    gradingToleranceMm: dbl(),
-    specDate: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    inspectionPassed: bool(),
+    inspectedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,21 +231,50 @@ export const objFinishingPackingRecord = defineObject({
   apiName: "FinishingPackingRecord",
   displayName: "Finishing and Packing Record",
   pluralDisplayName: "Finishing and Packing Records",
-  description: "Record tracking finishing operations (pressing, labeling) and packing details for dispatched garments.",
+  description: "A record of finishing operations and packing for a completed lot of garments.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    pressMethod: str(),
-    packQuantity: int(),
-    packingDate: ts(),
-    fairLaborLabelApplied: bool(),
-    dispatchReady: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lotId: str(),
+    packedQuantity: int(),
+    packagingType: str(),
+    dispatched: bool(),
+    finishedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objFinishedLotAttestation = defineObject({
+  apiName: "FinishedLotAttestation",
+  displayName: "Finished Lot Attestation",
+  pluralDisplayName: "Finished Lot Attestations",
+  description: "A governance attestation certifying that a finished lot meets fair-labor, quality, and compliance requirements.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    attestedLotId: str(),
+    fairLaborProvenanceDigest: str(),
+    certified: bool(),
+    certifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -293,33 +349,10 @@ export const linkAssemblyRecordToInspectionRecord = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkInspectionRecordToLotAttestation = defineLink({
-  apiName: "inspectionRecordToLotAttestation",
+export const linkInspectionRecordToFinishingRecord = defineLink({
+  apiName: "inspectionRecordToFinishingRecord",
   one: {
     object: objQualityInspectionRecord,
-    metadata: {
-      apiName: "lotAttestations",
-      displayName: "lotAttestations",
-      pluralDisplayName: "lotAttestations",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objFinishedLotAttestation,
-    metadata: {
-      apiName: "inspectionRecord",
-      displayName: "inspectionRecord",
-      pluralDisplayName: "inspectionRecord",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkLotAttestationToFinishingRecord = defineLink({
-  apiName: "lotAttestationToFinishingRecord",
-  one: {
-    object: objFinishedLotAttestation,
     metadata: {
       apiName: "finishingRecords",
       displayName: "finishingRecords",
@@ -330,25 +363,94 @@ export const linkLotAttestationToFinishingRecord = defineLink({
   toMany: {
     object: objFinishingPackingRecord,
     metadata: {
-      apiName: "lotAttestation",
-      displayName: "lotAttestation",
-      pluralDisplayName: "lotAttestation",
+      apiName: "inspectionRecord",
+      displayName: "inspectionRecord",
+      pluralDisplayName: "inspectionRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkFinishingRecordToLotAttestation = defineLink({
+  apiName: "finishingRecordToLotAttestation",
+  one: {
+    object: objFinishingPackingRecord,
+    metadata: {
+      apiName: "attestations",
+      displayName: "attestations",
+      pluralDisplayName: "attestations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFinishedLotAttestation,
+    metadata: {
+      apiName: "finishingRecord",
+      displayName: "finishingRecord",
+      pluralDisplayName: "finishingRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "hataoriGarmentLoomToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "hataoriGarmentLoomGovernedRecords",
+      displayName: "hataoriGarmentLoomGovernedRecords",
+      pluralDisplayName: "hataoriGarmentLoomGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPatternGradingSpec,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "hataoriGarmentLoomToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "hataoriGarmentLoomDomainItems",
+      displayName: "hataoriGarmentLoomDomainItems",
+      pluralDisplayName: "hataoriGarmentLoomDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPatternGradingSpec,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionApproveCuttingPlan = defineCreateObjectAction({
   objectType: objFabricCuttingPlan,
   apiName: "approve-cutting-plan",
   displayName: "Approve Cutting Plan",
-  description: "Approve a fabric cutting plan after marker efficiency and cut quantity validation.",
+  description: "Approve a fabric cutting plan, setting the cuttingApproved flag to true and binding the validation digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    fabricType: reqStr(),
-    markerEfficiencyPercent: reqDbl(),
+    markerLayoutId: reqStr(),
+    fabricConsumptionMeters: reqDbl(),
     cutQuantity: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -362,12 +464,12 @@ export const actionVerifyFairLaborAssembly = defineCreateObjectAction({
   objectType: objGarmentAssemblyRecord,
   apiName: "verify-fair-labor-assembly",
   displayName: "Verify Fair Labor Assembly",
-  description: "Verify fair-labor provenance for a garment assembly record against operator wage compliance.",
+  description: "Verify fair-labor compliance for a garment assembly record, setting fairLaborVerified to true.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    stitchCount: reqInt(),
     operatorId: reqStr(),
+    stitchCount: reqInt(),
     fairLaborVerified: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -381,32 +483,13 @@ export const actionPassQualityInspection = defineCreateObjectAction({
   objectType: objQualityInspectionRecord,
   apiName: "pass-quality-inspection",
   displayName: "Pass Quality Inspection",
-  description: "Mark a quality inspection record as passed when defect count and needle-detect results meet thresholds.",
+  description: "Mark a quality inspection record as passed, recording the needle-detect result and inspection timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    needleDetectResult: reqStr(),
     defectCount: reqInt(),
-    inspectionType: reqStr(),
-    passRatePercent: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCertifyFinishedLot = defineCreateObjectAction({
-  objectType: objFinishedLotAttestation,
-  apiName: "certify-finished-lot",
-  displayName: "Certify Finished Lot",
-  description: "Issue a fair-labor certification for a finished lot when provenance score exceeds gate G9 threshold.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    lotIdentifier: reqStr(),
-    totalUnits: reqInt(),
-    fairLaborProvenanceScore: reqDbl(),
+    inspectionPassed: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +502,32 @@ export const actionDispatchPackedLot = defineCreateObjectAction({
   objectType: objFinishingPackingRecord,
   apiName: "dispatch-packed-lot",
   displayName: "Dispatch Packed Lot",
-  description: "Mark a finishing and packing record as dispatch-ready after fair-labor label verification.",
+  description: "Dispatch a finished and packed lot, setting the dispatched flag to true.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    pressMethod: reqStr(),
-    packQuantity: reqInt(),
-    packingDate: reqTs(),
+    lotId: reqStr(),
+    packedQuantity: reqInt(),
+    packagingType: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCertifyFinishedLot = defineCreateObjectAction({
+  objectType: objFinishedLotAttestation,
+  apiName: "certify-finished-lot",
+  displayName: "Certify Finished Lot",
+  description: "Issue a certification for a finished lot, binding the fair-labor provenance digest and setting certified to true.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    attestedLotId: reqStr(),
+    fairLaborProvenanceDigest: reqStr(),
+    certified: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

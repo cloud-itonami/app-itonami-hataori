@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveCuttingPlan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,11 +29,11 @@ export namespace approveCuttingPlan {
       nullable: false;
       type: 'integer';
     };
-    cuttingDate: {
-      displayName: 'CuttingDate';
+    cuttingApproved: {
+      displayName: 'CuttingApproved';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,11 +53,11 @@ export namespace approveCuttingPlan {
       nullable: false;
       type: 'string';
     };
-    fabricType: {
-      displayName: 'FabricType';
+    fabricConsumptionMeters: {
+      displayName: 'FabricConsumptionMeters';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -59,17 +65,23 @@ export namespace approveCuttingPlan {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    markerEfficiencyPercent: {
-      displayName: 'MarkerEfficiencyPercent';
+    markerLayoutId: {
+      displayName: 'MarkerLayoutId';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +98,16 @@ export namespace approveCuttingPlan {
   };
 
   /**
-   * Approve a fabric cutting plan after marker efficiency and cut quantity validation.
+   * Approve a fabric cutting plan, setting the cuttingApproved flag to true and binding the validation digest.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly cutQuantity: ActionParam.PrimitiveType<'integer'>;
 
-    readonly cuttingDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly cuttingApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +115,15 @@ export namespace approveCuttingPlan {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fabricType: ActionParam.PrimitiveType<'string'>;
+    readonly fabricConsumptionMeters: ActionParam.PrimitiveType<'double'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly markerLayoutId: ActionParam.PrimitiveType<'string'>;
 
-    readonly markerEfficiencyPercent: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace approveCuttingPlan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Approve a fabric cutting plan after marker efficiency and cut quantity validation.
+     * Approve a fabric cutting plan, setting the cuttingApproved flag to true and binding the validation digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveCuttingPlan.Params,
@@ -132,29 +148,31 @@ export namespace approveCuttingPlan {
 }
 
 /**
- * Approve a fabric cutting plan after marker efficiency and cut quantity validation.
+ * Approve a fabric cutting plan, setting the cuttingApproved flag to true and binding the validation digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} cutQuantity
- * @param {ActionParam.PrimitiveType<"timestamp">} [cuttingDate]
+ * @param {ActionParam.PrimitiveType<"boolean">} [cuttingApproved]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} fabricType
+ * @param {ActionParam.PrimitiveType<"double">} fabricConsumptionMeters
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"double">} markerEfficiencyPercent
+ * @param {ActionParam.PrimitiveType<"string">} markerLayoutId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveCuttingPlan extends ActionDefinition<approveCuttingPlan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveCuttingPlan';
-    description: 'Approve a fabric cutting plan after marker efficiency and cut quantity validation.';
+    description: 'Approve a fabric cutting plan, setting the cuttingApproved flag to true and binding the validation digest.';
     displayName: 'Approve Cutting Plan';
     modifiedEntities: {
       FabricCuttingPlan: {

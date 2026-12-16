@@ -18,15 +18,17 @@ import type {
 
 export namespace GarmentAssemblyRecord {
   export type PropertyKeys =
-    | 'assemblyDate'
+    | 'assemblyTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'fairLaborVerified'
     | 'governanceStatus'
-    | 'needleDetectResult'
+    | 'ontologyVerificationState'
     | 'operatorId'
+    | 'repositoryAnchorId'
     | 'stitchCount'
     | 'updatedAt'
     | 'validationDigest';
@@ -40,9 +42,15 @@ export namespace GarmentAssemblyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'AssemblyDate'
+     *   display name: 'AssemblyTimestamp'
      */
-    readonly assemblyDate: $PropType['timestamp'] | undefined;
+    readonly assemblyTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,15 +90,21 @@ export namespace GarmentAssemblyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'NeedleDetectResult'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly needleDetectResult: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'OperatorId'
      */
     readonly operatorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface GarmentAssemblyRecord extends $ObjectTypeDefinition {
     strictProps: GarmentAssemblyRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GarmentAssemblyRecord';
-    description: 'Assembly record tracking stitch operations, operator assignments, and fair-labor compliance for a garment unit.';
+    description: 'A record of garment assembly including operator identity, fair-labor verification, and stitch count.';
     displayName: 'Garment Assembly Record';
     icon: {
       type: 'blueprint';
@@ -148,10 +162,10 @@ export interface GarmentAssemblyRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       cuttingPlan: $ObjectMetadata.Link<FabricCuttingPlan, false>;
@@ -164,9 +178,15 @@ export interface GarmentAssemblyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssemblyDate'
+       *   display name: 'AssemblyTimestamp'
        */
-      assemblyDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      assemblyTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +226,21 @@ export interface GarmentAssemblyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NeedleDetectResult'
+       *   display name: 'OntologyVerificationState'
        */
-      needleDetectResult: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'OperatorId'
        */
       operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

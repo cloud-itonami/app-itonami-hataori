@@ -15,6 +15,8 @@ export {
   FinishedLotAttestation,
   FinishingPackingRecord,
   GarmentAssemblyRecord,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PatternGradingSpec,
   QualityInspectionRecord,
 } from './ontology/objects.js';

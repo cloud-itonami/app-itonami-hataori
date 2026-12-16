@@ -18,16 +18,18 @@ import type {
 
 export namespace FabricCuttingPlan {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'cutQuantity'
-    | 'cuttingDate'
+    | 'cuttingApproved'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fabricType'
+    | 'fabricConsumptionMeters'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'markerEfficiencyPercent'
+    | 'markerLayoutId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,6 +39,12 @@ export namespace FabricCuttingPlan {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,9 +60,9 @@ export namespace FabricCuttingPlan {
     /**
      *   property status: active
      *
-     *   display name: 'CuttingDate'
+     *   display name: 'CuttingApproved'
      */
-    readonly cuttingDate: $PropType['timestamp'] | undefined;
+    readonly cuttingApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,9 +84,9 @@ export namespace FabricCuttingPlan {
     /**
      *   property status: active
      *
-     *   display name: 'FabricType'
+     *   display name: 'FabricConsumptionMeters'
      */
-    readonly fabricType: $PropType['string'] | undefined;
+    readonly fabricConsumptionMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +96,21 @@ export namespace FabricCuttingPlan {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'MarkerLayoutId'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly markerLayoutId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MarkerEfficiencyPercent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly markerEfficiencyPercent: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface FabricCuttingPlan extends $ObjectTypeDefinition {
     strictProps: FabricCuttingPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FabricCuttingPlan';
-    description: 'A cutting plan record specifying fabric layouts, marker efficiency, and cut quantities for a production run.';
+    description: 'A cutting plan derived from a graded pattern, specifying marker layout, fabric consumption, and cut quantities.';
     displayName: 'Fabric Cutting Plan';
     icon: {
       type: 'blueprint';
@@ -148,10 +162,10 @@ export interface FabricCuttingPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       assemblyRecords: $ObjectMetadata.Link<GarmentAssemblyRecord, true>;
@@ -161,6 +175,12 @@ export interface FabricCuttingPlan extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,9 +196,9 @@ export interface FabricCuttingPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CuttingDate'
+       *   display name: 'CuttingApproved'
        */
-      cuttingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      cuttingApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,9 +220,9 @@ export interface FabricCuttingPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FabricType'
+       *   display name: 'FabricConsumptionMeters'
        */
-      fabricType: $PropertyDef<'string', 'nullable', 'single'>;
+      fabricConsumptionMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +232,21 @@ export interface FabricCuttingPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'MarkerLayoutId'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      markerLayoutId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MarkerEfficiencyPercent'
+       *   display name: 'OntologyVerificationState'
        */
-      markerEfficiencyPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

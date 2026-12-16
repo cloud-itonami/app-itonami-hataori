@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-cutting-plan": {
       "apiName": "approve-cutting-plan",
-      "description": "Approve a fabric cutting plan after marker efficiency and cut quantity validation.",
+      "description": "Approve a fabric cutting plan, setting the cuttingApproved flag to true and binding the validation digest.",
       "displayName": "Approve Cutting Plan",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -29,12 +38,12 @@
           "required": true,
           "typeClasses": []
         },
-        "cuttingDate": {
+        "cuttingApproved": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "CuttingDate",
+          "displayName": "CuttingApproved",
           "required": false,
           "typeClasses": []
         },
@@ -83,12 +92,12 @@
             }
           }
         },
-        "fabricType": {
+        "fabricConsumptionMeters": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "FabricType",
+          "displayName": "FabricConsumptionMeters",
           "required": true,
           "typeClasses": []
         },
@@ -127,22 +136,31 @@
             }
           }
         },
-        "isApproved": {
+        "markerLayoutId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "MarkerLayoutId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "markerEfficiencyPercent": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MarkerEfficiencyPercent",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +187,7 @@
     },
     "certify-finished-lot": {
       "apiName": "certify-finished-lot",
-      "description": "Issue a fair-labor certification for a finished lot when provenance score exceeds gate G9 threshold.",
+      "description": "Issue a certification for a finished lot, binding the fair-labor provenance digest and setting certified to true.",
       "displayName": "Certify Finished Lot",
       "operations": [
         {
@@ -178,12 +196,39 @@
         }
       ],
       "parameters": {
-        "attestationDate": {
+        "attestedLotId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AttestedLotId",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "certified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Certified",
+          "required": true,
+          "typeClasses": []
+        },
+        "certifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AttestationDate",
+          "displayName": "CertifiedAt",
           "required": false,
           "typeClasses": []
         },
@@ -241,12 +286,12 @@
             }
           }
         },
-        "fairLaborProvenanceScore": {
+        "fairLaborProvenanceDigest": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "FairLaborProvenanceScore",
+          "displayName": "FairLaborProvenanceDigest",
           "required": true,
           "typeClasses": []
         },
@@ -285,31 +330,22 @@
             }
           }
         },
-        "isCertified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCertified",
-          "required": false,
-          "typeClasses": []
-        },
-        "lotIdentifier": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LotIdentifier",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "totalUnits": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TotalUnits",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +372,7 @@
     },
     "dispatch-packed-lot": {
       "apiName": "dispatch-packed-lot",
-      "description": "Mark a finishing and packing record as dispatch-ready after fair-labor label verification.",
+      "description": "Dispatch a finished and packed lot, setting the dispatched flag to true.",
       "displayName": "Dispatch Packed Lot",
       "operations": [
         {
@@ -345,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -354,12 +399,12 @@
           "required": true,
           "typeClasses": []
         },
-        "dispatchReady": {
+        "dispatched": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "DispatchReady",
+          "displayName": "Dispatched",
           "required": false,
           "typeClasses": []
         },
@@ -408,12 +453,12 @@
             }
           }
         },
-        "fairLaborLabelApplied": {
+        "finishedAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "FairLaborLabelApplied",
+          "displayName": "FinishedAt",
           "required": false,
           "typeClasses": []
         },
@@ -452,31 +497,49 @@
             }
           }
         },
-        "packQuantity": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PackQuantity",
-          "required": true,
-          "typeClasses": []
-        },
-        "packingDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PackingDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "pressMethod": {
+        "lotId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PressMethod",
+          "displayName": "LotId",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "packagingType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PackagingType",
+          "required": true,
+          "typeClasses": []
+        },
+        "packedQuantity": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PackedQuantity",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +566,7 @@
     },
     "pass-quality-inspection": {
       "apiName": "pass-quality-inspection",
-      "description": "Mark a quality inspection record as passed when defect count and needle-detect results meet thresholds.",
+      "description": "Mark a quality inspection record as passed, recording the needle-detect result and inspection timestamp.",
       "displayName": "Pass Quality Inspection",
       "operations": [
         {
@@ -512,6 +575,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -610,40 +682,49 @@
             }
           }
         },
-        "inspectionDate": {
+        "inspectedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "InspectionDate",
+          "displayName": "InspectedAt",
           "required": false,
           "typeClasses": []
         },
-        "inspectionType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InspectionType",
-          "required": true,
-          "typeClasses": []
-        },
-        "isNeedleDetectPassed": {
+        "inspectionPassed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsNeedleDetectPassed",
+          "displayName": "InspectionPassed",
+          "required": true,
+          "typeClasses": []
+        },
+        "needleDetectResult": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "NeedleDetectResult",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "passRatePercent": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PassRatePercent",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +751,7 @@
     },
     "verify-fair-labor-assembly": {
       "apiName": "verify-fair-labor-assembly",
-      "description": "Verify fair-labor provenance for a garment assembly record against operator wage compliance.",
+      "description": "Verify fair-labor compliance for a garment assembly record, setting fairLaborVerified to true.",
       "displayName": "Verify Fair Labor Assembly",
       "operations": [
         {
@@ -679,12 +760,21 @@
         }
       ],
       "parameters": {
-        "assemblyDate": {
+        "assemblyTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AssemblyDate",
+          "displayName": "AssemblyTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -786,12 +876,12 @@
             }
           }
         },
-        "needleDetectResult": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NeedleDetectResult",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -802,6 +892,15 @@
           "description": "",
           "displayName": "OperatorId",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "stitchCount": {
@@ -838,117 +937,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hataori under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "FabricCuttingPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -978,7 +1069,7 @@
         "aliases": [],
         "apiName": "FabricCuttingPlan",
         "datasources": [],
-        "description": "A cutting plan record specifying fabric layouts, marker efficiency, and cut quantities for a production run.",
+        "description": "A cutting plan derived from a graded pattern, specifying marker layout, fabric consumption, and cut quantities.",
         "displayName": "Fabric Cutting Plan",
         "icon": {
           "color": "#2D72D2",
@@ -988,6 +1079,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FabricCuttingPlan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1012,12 +1115,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cuttingDate": {
+          "cuttingApproved": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "CuttingDate",
-            "rid": "ri.FabricCuttingPlan.cuttingDate",
+            "displayName": "CuttingApproved",
+            "rid": "ri.FabricCuttingPlan.cuttingApproved",
             "status": {
               "type": "active"
             },
@@ -1060,12 +1163,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fabricType": {
+          "fabricConsumptionMeters": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "FabricType",
-            "rid": "ri.FabricCuttingPlan.fabricType",
+            "displayName": "FabricConsumptionMeters",
+            "rid": "ri.FabricCuttingPlan.fabricConsumptionMeters",
             "status": {
               "type": "active"
             },
@@ -1084,24 +1187,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "markerLayoutId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.FabricCuttingPlan.isApproved",
+            "displayName": "MarkerLayoutId",
+            "rid": "ri.FabricCuttingPlan.markerLayoutId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "markerEfficiencyPercent": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "MarkerEfficiencyPercent",
-            "rid": "ri.FabricCuttingPlan.markerEfficiencyPercent",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FabricCuttingPlan.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FabricCuttingPlan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1142,7 +1257,7 @@
     "FinishedLotAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1151,19 +1266,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "inspectionRecord",
+          "apiName": "finishingRecord",
           "cardinality": "ONE",
-          "displayName": "inspectionRecord",
+          "displayName": "finishingRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.QualityInspectionRecord.inspection-record-to-lot-attestation.FinishedLotAttestation",
-          "objectTypeApiName": "QualityInspectionRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "finishingRecords",
-          "cardinality": "MANY",
-          "displayName": "finishingRecords",
-          "linkTypeRid": "ri.FinishedLotAttestation.lot-attestation-to-finishing-record.FinishingPackingRecord",
+          "linkTypeRid": "ri.FinishingPackingRecord.finishing-record-to-lot-attestation.FinishedLotAttestation",
           "objectTypeApiName": "FinishingPackingRecord",
           "status": "ACTIVE"
         }
@@ -1172,7 +1279,7 @@
         "aliases": [],
         "apiName": "FinishedLotAttestation",
         "datasources": [],
-        "description": "Attestation record certifying that a finished lot meets fair-labor and quality standards before dispatch.",
+        "description": "A governance attestation certifying that a finished lot meets fair-labor, quality, and compliance requirements.",
         "displayName": "Finished Lot Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1182,12 +1289,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestationDate": {
+          "attestedLotId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AttestedLotId",
+            "rid": "ri.FinishedLotAttestation.attestedLotId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FinishedLotAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "certified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Certified",
+            "rid": "ri.FinishedLotAttestation.certified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "certifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AttestationDate",
-            "rid": "ri.FinishedLotAttestation.attestationDate",
+            "displayName": "CertifiedAt",
+            "rid": "ri.FinishedLotAttestation.certifiedAt",
             "status": {
               "type": "active"
             },
@@ -1242,12 +1385,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fairLaborProvenanceScore": {
+          "fairLaborProvenanceDigest": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "FairLaborProvenanceScore",
-            "rid": "ri.FinishedLotAttestation.fairLaborProvenanceScore",
+            "displayName": "FairLaborProvenanceDigest",
+            "rid": "ri.FinishedLotAttestation.fairLaborProvenanceDigest",
             "status": {
               "type": "active"
             },
@@ -1266,36 +1409,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCertified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsCertified",
-            "rid": "ri.FinishedLotAttestation.isCertified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lotIdentifier": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LotIdentifier",
-            "rid": "ri.FinishedLotAttestation.lotIdentifier",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FinishedLotAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalUnits": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TotalUnits",
-            "rid": "ri.FinishedLotAttestation.totalUnits",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FinishedLotAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1336,7 +1467,7 @@
     "FinishingPackingRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1345,11 +1476,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "lotAttestation",
+          "apiName": "inspectionRecord",
           "cardinality": "ONE",
-          "displayName": "lotAttestation",
+          "displayName": "inspectionRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FinishedLotAttestation.lot-attestation-to-finishing-record.FinishingPackingRecord",
+          "linkTypeRid": "ri.QualityInspectionRecord.inspection-record-to-finishing-record.FinishingPackingRecord",
+          "objectTypeApiName": "QualityInspectionRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "attestations",
+          "cardinality": "MANY",
+          "displayName": "attestations",
+          "linkTypeRid": "ri.FinishingPackingRecord.finishing-record-to-lot-attestation.FinishedLotAttestation",
           "objectTypeApiName": "FinishedLotAttestation",
           "status": "ACTIVE"
         }
@@ -1358,7 +1497,7 @@
         "aliases": [],
         "apiName": "FinishingPackingRecord",
         "datasources": [],
-        "description": "Record tracking finishing operations (pressing, labeling) and packing details for dispatched garments.",
+        "description": "A record of finishing operations and packing for a completed lot of garments.",
         "displayName": "Finishing and Packing Record",
         "icon": {
           "color": "#2D72D2",
@@ -1368,6 +1507,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FinishingPackingRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1380,12 +1531,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dispatchReady": {
+          "dispatched": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "DispatchReady",
-            "rid": "ri.FinishingPackingRecord.dispatchReady",
+            "displayName": "Dispatched",
+            "rid": "ri.FinishingPackingRecord.dispatched",
             "status": {
               "type": "active"
             },
@@ -1428,12 +1579,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fairLaborLabelApplied": {
+          "finishedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "FairLaborLabelApplied",
-            "rid": "ri.FinishingPackingRecord.fairLaborLabelApplied",
+            "displayName": "FinishedAt",
+            "rid": "ri.FinishingPackingRecord.finishedAt",
             "status": {
               "type": "active"
             },
@@ -1452,36 +1603,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "packQuantity": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "PackQuantity",
-            "rid": "ri.FinishingPackingRecord.packQuantity",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "packingDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "PackingDate",
-            "rid": "ri.FinishingPackingRecord.packingDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "pressMethod": {
+          "lotId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PressMethod",
-            "rid": "ri.FinishingPackingRecord.pressMethod",
+            "displayName": "LotId",
+            "rid": "ri.FinishingPackingRecord.lotId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FinishingPackingRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "packagingType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PackagingType",
+            "rid": "ri.FinishingPackingRecord.packagingType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "packedQuantity": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PackedQuantity",
+            "rid": "ri.FinishingPackingRecord.packedQuantity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FinishingPackingRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1522,7 +1697,7 @@
     "GarmentAssemblyRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1552,7 +1727,7 @@
         "aliases": [],
         "apiName": "GarmentAssemblyRecord",
         "datasources": [],
-        "description": "Assembly record tracking stitch operations, operator assignments, and fair-labor compliance for a garment unit.",
+        "description": "A record of garment assembly including operator identity, fair-labor verification, and stitch count.",
         "displayName": "Garment Assembly Record",
         "icon": {
           "color": "#2D72D2",
@@ -1562,12 +1737,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assemblyDate": {
+          "assemblyTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AssemblyDate",
-            "rid": "ri.GarmentAssemblyRecord.assemblyDate",
+            "displayName": "AssemblyTimestamp",
+            "rid": "ri.GarmentAssemblyRecord.assemblyTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GarmentAssemblyRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1646,12 +1833,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "needleDetectResult": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NeedleDetectResult",
-            "rid": "ri.GarmentAssemblyRecord.needleDetectResult",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GarmentAssemblyRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1664,6 +1851,18 @@
             },
             "displayName": "OperatorId",
             "rid": "ri.GarmentAssemblyRecord.operatorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GarmentAssemblyRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1716,7 +1915,7 @@
     "PatternGradingSpec": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1731,13 +1930,31 @@
           "linkTypeRid": "ri.PatternGradingSpec.grading-spec-to-cutting-plan.FabricCuttingPlan",
           "objectTypeApiName": "FabricCuttingPlan",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hataori-garment-loom-to-repository-anchor.PatternGradingSpec",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hataori-garment-loom-to-canonical-parent.PatternGradingSpec",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "PatternGradingSpec",
         "datasources": [],
-        "description": "Pattern grading specification defining size runs, grading rules, and measurement tolerances.",
+        "description": "A graded pattern specification defining size runs and measurement tolerances for a garment style.",
         "displayName": "Pattern Grading Specification",
         "icon": {
           "color": "#2D72D2",
@@ -1747,12 +1964,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "baseSize": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BaseSize",
-            "rid": "ri.PatternGradingSpec.baseSize",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PatternGradingSpec.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1831,36 +2048,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.PatternGradingSpec.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sizeRange": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SizeRange",
-            "rid": "ri.PatternGradingSpec.sizeRange",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PatternGradingSpec.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "specDate": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "SpecDate",
-            "rid": "ri.PatternGradingSpec.specDate",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PatternGradingSpec.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sizeRun": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SizeRun",
+            "rid": "ri.PatternGradingSpec.sizeRun",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "styleCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StyleCode",
+            "rid": "ri.PatternGradingSpec.styleCode",
             "status": {
               "type": "active"
             },
@@ -1901,7 +2130,7 @@
     "QualityInspectionRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1919,11 +2148,11 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "lotAttestations",
+          "apiName": "finishingRecords",
           "cardinality": "MANY",
-          "displayName": "lotAttestations",
-          "linkTypeRid": "ri.QualityInspectionRecord.inspection-record-to-lot-attestation.FinishedLotAttestation",
-          "objectTypeApiName": "FinishedLotAttestation",
+          "displayName": "finishingRecords",
+          "linkTypeRid": "ri.QualityInspectionRecord.inspection-record-to-finishing-record.FinishingPackingRecord",
+          "objectTypeApiName": "FinishingPackingRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1931,7 +2160,7 @@
         "aliases": [],
         "apiName": "QualityInspectionRecord",
         "datasources": [],
-        "description": "QC inspection record capturing defect findings, needle-detect results, and pass/fail disposition.",
+        "description": "A needle-detect and visual quality inspection record for a finished garment unit.",
         "displayName": "Quality Inspection Record",
         "icon": {
           "color": "#2D72D2",
@@ -1941,6 +2170,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.QualityInspectionRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2013,48 +2254,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inspectionDate": {
+          "inspectedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "InspectionDate",
-            "rid": "ri.QualityInspectionRecord.inspectionDate",
+            "displayName": "InspectedAt",
+            "rid": "ri.QualityInspectionRecord.inspectedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inspectionType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "InspectionType",
-            "rid": "ri.QualityInspectionRecord.inspectionType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isNeedleDetectPassed": {
+          "inspectionPassed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsNeedleDetectPassed",
-            "rid": "ri.QualityInspectionRecord.isNeedleDetectPassed",
+            "displayName": "InspectionPassed",
+            "rid": "ri.QualityInspectionRecord.inspectionPassed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passRatePercent": {
+          "needleDetectResult": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PassRatePercent",
-            "rid": "ri.QualityInspectionRecord.passRatePercent",
+            "displayName": "NeedleDetectResult",
+            "rid": "ri.QualityInspectionRecord.needleDetectResult",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.QualityInspectionRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.QualityInspectionRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2091,54 +2344,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hataoriGarmentLoomGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hataoriGarmentLoomGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hataori-garment-loom-to-repository-anchor.PatternGradingSpec",
+          "objectTypeApiName": "PatternGradingSpec",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hataoriGarmentLoomDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hataoriGarmentLoomDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hataori-garment-loom-to-canonical-parent.PatternGradingSpec",
+          "objectTypeApiName": "PatternGradingSpec",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHataori",
-    "description": "Governed ontology for cut-make-trim garment production tracking fair-labor provenance from pattern grading through finishing and packing.",
-    "displayName": "Hataori Garment Loom Ontology",
+    "description": "Governed ontology for cut-make-trim garment production covering pattern grading, fabric cutting, assembly, quality inspection, and finishing with fair-labor provenance tracking.",
+    "displayName": "Hataori Garment Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hataori-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace passQualityInspection {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,29 +53,35 @@ export namespace passQualityInspection {
       nullable: false;
       type: 'string';
     };
-    inspectionDate: {
-      displayName: 'InspectionDate';
+    inspectedAt: {
+      displayName: 'InspectedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    inspectionType: {
-      displayName: 'InspectionType';
+    inspectionPassed: {
+      displayName: 'InspectionPassed';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    needleDetectResult: {
+      displayName: 'NeedleDetectResult';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isNeedleDetectPassed: {
-      displayName: 'IsNeedleDetectPassed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    passRatePercent: {
-      displayName: 'PassRatePercent';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +98,11 @@ export namespace passQualityInspection {
   };
 
   /**
-   * Mark a quality inspection record as passed when defect count and needle-detect results meet thresholds.
+   * Mark a quality inspection record as passed, recording the needle-detect result and inspection timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly defectCount: ActionParam.PrimitiveType<'integer'>;
@@ -101,13 +115,15 @@ export namespace passQualityInspection {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly inspectionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly inspectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly inspectionType: ActionParam.PrimitiveType<'string'>;
+    readonly inspectionPassed: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly isNeedleDetectPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly needleDetectResult: ActionParam.PrimitiveType<'string'>;
 
-    readonly passRatePercent: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace passQualityInspection {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a quality inspection record as passed when defect count and needle-detect results meet thresholds.
+     * Mark a quality inspection record as passed, recording the needle-detect result and inspection timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: passQualityInspection.Params,
@@ -132,29 +148,31 @@ export namespace passQualityInspection {
 }
 
 /**
- * Mark a quality inspection record as passed when defect count and needle-detect results meet thresholds.
+ * Mark a quality inspection record as passed, recording the needle-detect result and inspection timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} defectCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [inspectionDate]
- * @param {ActionParam.PrimitiveType<"string">} inspectionType
- * @param {ActionParam.PrimitiveType<"boolean">} [isNeedleDetectPassed]
- * @param {ActionParam.PrimitiveType<"double">} passRatePercent
+ * @param {ActionParam.PrimitiveType<"timestamp">} [inspectedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} inspectionPassed
+ * @param {ActionParam.PrimitiveType<"string">} needleDetectResult
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface passQualityInspection extends ActionDefinition<passQualityInspection.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'passQualityInspection';
-    description: 'Mark a quality inspection record as passed when defect count and needle-detect results meet thresholds.';
+    description: 'Mark a quality inspection record as passed, recording the needle-detect result and inspection timestamp.';
     displayName: 'Pass Quality Inspection';
     modifiedEntities: {
       QualityInspectionRecord: {

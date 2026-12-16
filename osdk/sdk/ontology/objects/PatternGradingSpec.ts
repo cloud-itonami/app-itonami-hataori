@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FabricCuttingPlan } from './FabricCuttingPlan.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +19,33 @@ import type {
 
 export namespace PatternGradingSpec {
   export type PropertyKeys =
-    | 'baseSize'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'gradingToleranceMm'
-    | 'isActive'
-    | 'sizeRange'
-    | 'specDate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sizeRun'
+    | 'styleCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly cuttingPlans: FabricCuttingPlan.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BaseSize'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly baseSize: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +85,27 @@ export namespace PatternGradingSpec {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SizeRange'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sizeRange: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecDate'
+     *   display name: 'SizeRun'
      */
-    readonly specDate: $PropType['timestamp'] | undefined;
+    readonly sizeRun: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StyleCode'
+     */
+    readonly styleCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +148,7 @@ export interface PatternGradingSpec extends $ObjectTypeDefinition {
     strictProps: PatternGradingSpec.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PatternGradingSpec';
-    description: 'Pattern grading specification defining size runs, grading rules, and measurement tolerances.';
+    description: 'A graded pattern specification defining size runs and measurement tolerances for a garment style.';
     displayName: 'Pattern Grading Specification';
     icon: {
       type: 'blueprint';
@@ -146,13 +157,15 @@ export interface PatternGradingSpec extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       cuttingPlans: $ObjectMetadata.Link<FabricCuttingPlan, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +174,9 @@ export interface PatternGradingSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BaseSize'
+       *   display name: 'CanonicalTargetId'
        */
-      baseSize: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +216,27 @@ export interface PatternGradingSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SizeRange'
+       *   display name: 'RepositoryAnchorId'
        */
-      sizeRange: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecDate'
+       *   display name: 'SizeRun'
        */
-      specDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      sizeRun: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StyleCode'
+       */
+      styleCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
