@@ -11,8 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace certifyFinishedLot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationDate: {
-      displayName: 'AttestationDate';
+    attestedLotId: {
+      displayName: 'AttestedLotId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    certified: {
+      displayName: 'Certified';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    certifiedAt: {
+      displayName: 'CertifiedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -41,11 +59,11 @@ export namespace certifyFinishedLot {
       nullable: false;
       type: 'string';
     };
-    fairLaborProvenanceScore: {
-      displayName: 'FairLaborProvenanceScore';
+    fairLaborProvenanceDigest: {
+      displayName: 'FairLaborProvenanceDigest';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,23 +71,17 @@ export namespace certifyFinishedLot {
       nullable: false;
       type: 'string';
     };
-    isCertified: {
-      displayName: 'IsCertified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    lotIdentifier: {
-      displayName: 'LotIdentifier';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    totalUnits: {
-      displayName: 'TotalUnits';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +98,16 @@ export namespace certifyFinishedLot {
   };
 
   /**
-   * Issue a fair-labor certification for a finished lot when provenance score exceeds gate G9 threshold.
+   * Issue a certification for a finished lot, binding the fair-labor provenance digest and setting certified to true.
    */
   export interface Params {
-    readonly attestationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly attestedLotId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly certified: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly certifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +117,13 @@ export namespace certifyFinishedLot {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fairLaborProvenanceScore: ActionParam.PrimitiveType<'double'>;
+    readonly fairLaborProvenanceDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCertified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lotIdentifier: ActionParam.PrimitiveType<'string'>;
-
-    readonly totalUnits: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace certifyFinishedLot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issue a fair-labor certification for a finished lot when provenance score exceeds gate G9 threshold.
+     * Issue a certification for a finished lot, binding the fair-labor provenance digest and setting certified to true.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: certifyFinishedLot.Params,
@@ -132,29 +148,31 @@ export namespace certifyFinishedLot {
 }
 
 /**
- * Issue a fair-labor certification for a finished lot when provenance score exceeds gate G9 threshold.
+ * Issue a certification for a finished lot, binding the fair-labor provenance digest and setting certified to true.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [attestationDate]
+ * @param {ActionParam.PrimitiveType<"string">} attestedLotId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} certified
+ * @param {ActionParam.PrimitiveType<"timestamp">} [certifiedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} fairLaborProvenanceScore
+ * @param {ActionParam.PrimitiveType<"string">} fairLaborProvenanceDigest
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCertified]
- * @param {ActionParam.PrimitiveType<"string">} lotIdentifier
- * @param {ActionParam.PrimitiveType<"integer">} totalUnits
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface certifyFinishedLot extends ActionDefinition<certifyFinishedLot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'certifyFinishedLot';
-    description: 'Issue a fair-labor certification for a finished lot when provenance score exceeds gate G9 threshold.';
+    description: 'Issue a certification for a finished lot, binding the fair-labor provenance digest and setting certified to true.';
     displayName: 'Certify Finished Lot';
     modifiedEntities: {
       FinishedLotAttestation: {

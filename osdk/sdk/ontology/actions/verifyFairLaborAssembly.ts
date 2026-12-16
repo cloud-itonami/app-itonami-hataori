@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyFairLaborAssembly {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assemblyDate: {
-      displayName: 'AssemblyDate';
+    assemblyTimestamp: {
+      displayName: 'AssemblyTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,8 +59,8 @@ export namespace verifyFairLaborAssembly {
       nullable: false;
       type: 'string';
     };
-    needleDetectResult: {
-      displayName: 'NeedleDetectResult';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -63,6 +69,12 @@ export namespace verifyFairLaborAssembly {
       displayName: 'OperatorId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     stitchCount: {
@@ -86,10 +98,12 @@ export namespace verifyFairLaborAssembly {
   };
 
   /**
-   * Verify fair-labor provenance for a garment assembly record against operator wage compliance.
+   * Verify fair-labor compliance for a garment assembly record, setting fairLaborVerified to true.
    */
   export interface Params {
-    readonly assemblyDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly assemblyTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,9 +117,11 @@ export namespace verifyFairLaborAssembly {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly needleDetectResult?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly operatorId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly stitchCount: ActionParam.PrimitiveType<'integer'>;
 
@@ -117,7 +133,7 @@ export namespace verifyFairLaborAssembly {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Verify fair-labor provenance for a garment assembly record against operator wage compliance.
+     * Verify fair-labor compliance for a garment assembly record, setting fairLaborVerified to true.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyFairLaborAssembly.Params,
@@ -132,21 +148,23 @@ export namespace verifyFairLaborAssembly {
 }
 
 /**
- * Verify fair-labor provenance for a garment assembly record against operator wage compliance.
+ * Verify fair-labor compliance for a garment assembly record, setting fairLaborVerified to true.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [assemblyDate]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [assemblyTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"boolean">} fairLaborVerified
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [needleDetectResult]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} operatorId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} stitchCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +172,7 @@ export namespace verifyFairLaborAssembly {
 export interface verifyFairLaborAssembly extends ActionDefinition<verifyFairLaborAssembly.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyFairLaborAssembly';
-    description: 'Verify fair-labor provenance for a garment assembly record against operator wage compliance.';
+    description: 'Verify fair-labor compliance for a garment assembly record, setting fairLaborVerified to true.';
     displayName: 'Verify Fair Labor Assembly';
     modifiedEntities: {
       GarmentAssemblyRecord: {

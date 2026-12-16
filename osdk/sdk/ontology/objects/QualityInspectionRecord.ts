@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GarmentAssemblyRecord } from './GarmentAssemblyRecord.js';
-import type { FinishedLotAttestation } from './FinishedLotAttestation.js';
+import type { FinishingPackingRecord } from './FinishingPackingRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +18,33 @@ import type {
 
 export namespace QualityInspectionRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'defectCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectionDate'
-    | 'inspectionType'
-    | 'isNeedleDetectPassed'
-    | 'passRatePercent'
+    | 'inspectedAt'
+    | 'inspectionPassed'
+    | 'needleDetectResult'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly assemblyRecord: $SingleLinkAccessor<GarmentAssemblyRecord>;
-    readonly lotAttestations: FinishedLotAttestation.ObjectSet;
+    readonly finishingRecords: FinishingPackingRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +84,33 @@ export namespace QualityInspectionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'InspectionDate'
+     *   display name: 'InspectedAt'
      */
-    readonly inspectionDate: $PropType['timestamp'] | undefined;
+    readonly inspectedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectionType'
+     *   display name: 'InspectionPassed'
      */
-    readonly inspectionType: $PropType['string'] | undefined;
+    readonly inspectionPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsNeedleDetectPassed'
+     *   display name: 'NeedleDetectResult'
      */
-    readonly isNeedleDetectPassed: $PropType['boolean'] | undefined;
+    readonly needleDetectResult: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PassRatePercent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly passRatePercent: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface QualityInspectionRecord extends $ObjectTypeDefinition {
     strictProps: QualityInspectionRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'QualityInspectionRecord';
-    description: 'QC inspection record capturing defect findings, needle-detect results, and pass/fail disposition.';
+    description: 'A needle-detect and visual quality inspection record for a finished garment unit.';
     displayName: 'Quality Inspection Record';
     icon: {
       type: 'blueprint';
@@ -148,19 +162,25 @@ export interface QualityInspectionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       assemblyRecord: $ObjectMetadata.Link<GarmentAssemblyRecord, false>;
-      lotAttestations: $ObjectMetadata.Link<FinishedLotAttestation, true>;
+      finishingRecords: $ObjectMetadata.Link<FinishingPackingRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +220,33 @@ export interface QualityInspectionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectionDate'
+       *   display name: 'InspectedAt'
        */
-      inspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      inspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectionType'
+       *   display name: 'InspectionPassed'
        */
-      inspectionType: $PropertyDef<'string', 'nullable', 'single'>;
+      inspectionPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsNeedleDetectPassed'
+       *   display name: 'NeedleDetectResult'
        */
-      isNeedleDetectPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      needleDetectResult: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassRatePercent'
+       *   display name: 'OntologyVerificationState'
        */
-      passRatePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

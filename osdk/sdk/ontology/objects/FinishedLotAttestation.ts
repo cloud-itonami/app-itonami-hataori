@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { QualityInspectionRecord } from './QualityInspectionRecord.js';
 import type { FinishingPackingRecord } from './FinishingPackingRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,31 +17,50 @@ import type {
 
 export namespace FinishedLotAttestation {
   export type PropertyKeys =
-    | 'attestationDate'
+    | 'attestedLotId'
+    | 'canonicalTargetId'
+    | 'certified'
+    | 'certifiedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fairLaborProvenanceScore'
+    | 'fairLaborProvenanceDigest'
     | 'governanceStatus'
-    | 'isCertified'
-    | 'lotIdentifier'
-    | 'totalUnits'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly finishingRecords: FinishingPackingRecord.ObjectSet;
-    readonly inspectionRecord: $SingleLinkAccessor<QualityInspectionRecord>;
+    readonly finishingRecord: $SingleLinkAccessor<FinishingPackingRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationDate'
+     *   display name: 'AttestedLotId'
      */
-    readonly attestationDate: $PropType['timestamp'] | undefined;
+    readonly attestedLotId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Certified'
+     */
+    readonly certified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CertifiedAt'
+     */
+    readonly certifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +88,9 @@ export namespace FinishedLotAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'FairLaborProvenanceScore'
+     *   display name: 'FairLaborProvenanceDigest'
      */
-    readonly fairLaborProvenanceScore: $PropType['double'] | undefined;
+    readonly fairLaborProvenanceDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +100,15 @@ export namespace FinishedLotAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsCertified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCertified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LotIdentifier'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lotIdentifier: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TotalUnits'
-     */
-    readonly totalUnits: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +151,7 @@ export interface FinishedLotAttestation extends $ObjectTypeDefinition {
     strictProps: FinishedLotAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FinishedLotAttestation';
-    description: 'Attestation record certifying that a finished lot meets fair-labor and quality standards before dispatch.';
+    description: 'A governance attestation certifying that a finished lot meets fair-labor, quality, and compliance requirements.';
     displayName: 'Finished Lot Attestation';
     icon: {
       type: 'blueprint';
@@ -148,14 +160,13 @@ export interface FinishedLotAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      finishingRecords: $ObjectMetadata.Link<FinishingPackingRecord, true>;
-      inspectionRecord: $ObjectMetadata.Link<QualityInspectionRecord, false>;
+      finishingRecord: $ObjectMetadata.Link<FinishingPackingRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +175,27 @@ export interface FinishedLotAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationDate'
+       *   display name: 'AttestedLotId'
        */
-      attestationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      attestedLotId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Certified'
+       */
+      certified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CertifiedAt'
+       */
+      certifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +223,9 @@ export interface FinishedLotAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FairLaborProvenanceScore'
+       *   display name: 'FairLaborProvenanceDigest'
        */
-      fairLaborProvenanceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      fairLaborProvenanceDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +235,15 @@ export interface FinishedLotAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCertified'
+       *   display name: 'OntologyVerificationState'
        */
-      isCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotIdentifier'
+       *   display name: 'RepositoryAnchorId'
        */
-      lotIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TotalUnits'
-       */
-      totalUnits: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

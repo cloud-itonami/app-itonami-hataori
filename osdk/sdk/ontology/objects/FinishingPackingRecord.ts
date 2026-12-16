@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { QualityInspectionRecord } from './QualityInspectionRecord.js';
 import type { FinishedLotAttestation } from './FinishedLotAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,24 +18,34 @@ import type {
 
 export namespace FinishingPackingRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dispatchReady'
+    | 'dispatched'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fairLaborLabelApplied'
+    | 'finishedAt'
     | 'governanceStatus'
-    | 'packingDate'
-    | 'packQuantity'
-    | 'pressMethod'
+    | 'lotId'
+    | 'ontologyVerificationState'
+    | 'packagingType'
+    | 'packedQuantity'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly lotAttestation: $SingleLinkAccessor<FinishedLotAttestation>;
+    readonly attestations: FinishedLotAttestation.ObjectSet;
+    readonly inspectionRecord: $SingleLinkAccessor<QualityInspectionRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +55,9 @@ export namespace FinishingPackingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DispatchReady'
+     *   display name: 'Dispatched'
      */
-    readonly dispatchReady: $PropType['boolean'] | undefined;
+    readonly dispatched: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +79,9 @@ export namespace FinishingPackingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FairLaborLabelApplied'
+     *   display name: 'FinishedAt'
      */
-    readonly fairLaborLabelApplied: $PropType['boolean'] | undefined;
+    readonly finishedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +91,33 @@ export namespace FinishingPackingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PackingDate'
+     *   display name: 'LotId'
      */
-    readonly packingDate: $PropType['timestamp'] | undefined;
+    readonly lotId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PackQuantity'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly packQuantity: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PressMethod'
+     *   display name: 'PackagingType'
      */
-    readonly pressMethod: $PropType['string'] | undefined;
+    readonly packagingType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PackedQuantity'
+     */
+    readonly packedQuantity: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface FinishingPackingRecord extends $ObjectTypeDefinition {
     strictProps: FinishingPackingRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FinishingPackingRecord';
-    description: 'Record tracking finishing operations (pressing, labeling) and packing details for dispatched garments.';
+    description: 'A record of finishing operations and packing for a completed lot of garments.';
     displayName: 'Finishing and Packing Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +169,25 @@ export interface FinishingPackingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      lotAttestation: $ObjectMetadata.Link<FinishedLotAttestation, false>;
+      attestations: $ObjectMetadata.Link<FinishedLotAttestation, true>;
+      inspectionRecord: $ObjectMetadata.Link<QualityInspectionRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,9 +197,9 @@ export interface FinishingPackingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DispatchReady'
+       *   display name: 'Dispatched'
        */
-      dispatchReady: $PropertyDef<'boolean', 'nullable', 'single'>;
+      dispatched: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +221,9 @@ export interface FinishingPackingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FairLaborLabelApplied'
+       *   display name: 'FinishedAt'
        */
-      fairLaborLabelApplied: $PropertyDef<'boolean', 'nullable', 'single'>;
+      finishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +233,33 @@ export interface FinishingPackingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PackingDate'
+       *   display name: 'LotId'
        */
-      packingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lotId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PackQuantity'
+       *   display name: 'OntologyVerificationState'
        */
-      packQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PressMethod'
+       *   display name: 'PackagingType'
        */
-      pressMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      packagingType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PackedQuantity'
+       */
+      packedQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

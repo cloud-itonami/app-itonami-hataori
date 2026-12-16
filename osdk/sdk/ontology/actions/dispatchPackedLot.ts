@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchPackedLot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    dispatchReady: {
-      displayName: 'DispatchReady';
+    dispatched: {
+      displayName: 'Dispatched';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -41,11 +47,11 @@ export namespace dispatchPackedLot {
       nullable: false;
       type: 'string';
     };
-    fairLaborLabelApplied: {
-      displayName: 'FairLaborLabelApplied';
+    finishedAt: {
+      displayName: 'FinishedAt';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,22 +59,34 @@ export namespace dispatchPackedLot {
       nullable: false;
       type: 'string';
     };
-    packingDate: {
-      displayName: 'PackingDate';
+    lotId: {
+      displayName: 'LotId';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    packQuantity: {
-      displayName: 'PackQuantity';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    packagingType: {
+      displayName: 'PackagingType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    packedQuantity: {
+      displayName: 'PackedQuantity';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    pressMethod: {
-      displayName: 'PressMethod';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +104,14 @@ export namespace dispatchPackedLot {
   };
 
   /**
-   * Mark a finishing and packing record as dispatch-ready after fair-labor label verification.
+   * Dispatch a finished and packed lot, setting the dispatched flag to true.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dispatchReady?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly dispatched?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,15 +119,19 @@ export namespace dispatchPackedLot {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fairLaborLabelApplied?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly finishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly packingDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly lotId: ActionParam.PrimitiveType<'string'>;
 
-    readonly packQuantity: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pressMethod: ActionParam.PrimitiveType<'string'>;
+    readonly packagingType: ActionParam.PrimitiveType<'string'>;
+
+    readonly packedQuantity: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace dispatchPackedLot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a finishing and packing record as dispatch-ready after fair-labor label verification.
+     * Dispatch a finished and packed lot, setting the dispatched flag to true.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchPackedLot.Params,
@@ -132,29 +156,32 @@ export namespace dispatchPackedLot {
 }
 
 /**
- * Mark a finishing and packing record as dispatch-ready after fair-labor label verification.
+ * Dispatch a finished and packed lot, setting the dispatched flag to true.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} [dispatchReady]
+ * @param {ActionParam.PrimitiveType<"boolean">} [dispatched]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"boolean">} [fairLaborLabelApplied]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [finishedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} packingDate
- * @param {ActionParam.PrimitiveType<"integer">} packQuantity
- * @param {ActionParam.PrimitiveType<"string">} pressMethod
+ * @param {ActionParam.PrimitiveType<"string">} lotId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} packagingType
+ * @param {ActionParam.PrimitiveType<"integer">} packedQuantity
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface dispatchPackedLot extends ActionDefinition<dispatchPackedLot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchPackedLot';
-    description: 'Mark a finishing and packing record as dispatch-ready after fair-labor label verification.';
+    description: 'Dispatch a finished and packed lot, setting the dispatched flag to true.';
     displayName: 'Dispatch Packed Lot';
     modifiedEntities: {
       FinishingPackingRecord: {
