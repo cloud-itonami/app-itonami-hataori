@@ -3,7 +3,7 @@
 
 - **Ontology RID**: `ri.ontology.main.ontology.cloud-itonami-app-itonami-hataori-v1`
 - **Display Name**: Hataori Garment Ontology
-- **Verification State**: `hypothesis`
+- **Verification State**: `confirmed` (GarmentAssemblyRecord, QualityInspectionRecord, FinishingPackingRecord only; the other classes stay `hypothesis`)
 - **Canonical Interface**: `gov.DomainGovernedArtifact` (zero local interface duplication)
 - **Canonical Parent Target**: `oac.SekaiShushuDomain`
 - **Cross-Ontology Links (2)**: `hataoriGarmentLoomToRepositoryAnchor` -> `gov.RepositoryAnchor`, `hataoriGarmentLoomToCanonicalParent` -> `oac.SekaiShushuDomain`

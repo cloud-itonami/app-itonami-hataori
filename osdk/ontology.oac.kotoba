@@ -6,11 +6,11 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:verification-state :hypothesis)
+  (:verification-state :confirmed)
   (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-hataori")
   (:iri-base "https://itonami.cloud/ns/hataori-garment-loom#")
-  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba" "network-awai-apex/ontology/domains/robotics-factory-warehouse.kotoba"])
 
   (class :hataori-garment-loom/PatternGradingSpec
     (:extends [:kotoba/Resource])
@@ -33,7 +33,7 @@
   (class :hataori-garment-loom/GarmentAssemblyRecord
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
-    (:verification-state :hypothesis)
+    (:verification-state :confirmed)
     (:primary-key :hataori-garment-loom/entityId)
     (:required [:hataori-garment-loom/entityId :hataori-garment-loom/operatorId :hataori-garment-loom/stitchCount :hataori-garment-loom/fairLaborVerified :hataori-garment-loom/assemblyTimestamp])
     (:invariant "A FinishedLotAttestation cannot be certified unless all linked FinishingPackingRecords have dispatched set to true and all linked QualityIns")
@@ -42,7 +42,7 @@
   (class :hataori-garment-loom/QualityInspectionRecord
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
-    (:verification-state :hypothesis)
+    (:verification-state :confirmed)
     (:primary-key :hataori-garment-loom/entityId)
     (:required [:hataori-garment-loom/entityId :hataori-garment-loom/needleDetectResult :hataori-garment-loom/defectCount :hataori-garment-loom/inspectionPassed :hataori-garment-loom/inspectedAt])
     (:invariant "An assembly record must reference a valid cutting plan and cannot be created without a corresponding PatternGradingSpec link.")
@@ -51,7 +51,7 @@
   (class :hataori-garment-loom/FinishingPackingRecord
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
-    (:verification-state :hypothesis)
+    (:verification-state :confirmed)
     (:primary-key :hataori-garment-loom/entityId)
     (:required [:hataori-garment-loom/entityId :hataori-garment-loom/lotId :hataori-garment-loom/packedQuantity :hataori-garment-loom/packagingType :hataori-garment-loom/dispatched :hataori-garment-loom/finishedAt])
     (:invariant "A garment cannot enter finishing unless its QualityInspectionRecord has inspectionPassed set to true and defectCount is within acceptable to")
@@ -101,6 +101,24 @@
     (:from :hataori-garment-loom/PatternGradingSpec)
     (:target-ontology "itonami.oac.keisan.shushu")
     (:to :oac/SekaiShushuDomain)
+    (:foreign-key :hataori-garment-loom/canonicalTargetId))
+
+  (cross-relation :hataori-garment-loom/garmentAssemblyRecordToSeisanKotei
+    (:from :hataori-garment-loom/GarmentAssemblyRecord)
+    (:target-ontology "network-awai-apex.robotics-factory-warehouse")
+    (:to :rfw/SeisanKotei)
+    (:foreign-key :hataori-garment-loom/canonicalTargetId))
+
+  (cross-relation :hataori-garment-loom/qualityInspectionRecordToSeisanKotei
+    (:from :hataori-garment-loom/QualityInspectionRecord)
+    (:target-ontology "network-awai-apex.robotics-factory-warehouse")
+    (:to :rfw/SeisanKotei)
+    (:foreign-key :hataori-garment-loom/canonicalTargetId))
+
+  (cross-relation :hataori-garment-loom/finishingPackingRecordToSeisanKotei
+    (:from :hataori-garment-loom/FinishingPackingRecord)
+    (:target-ontology "network-awai-apex.robotics-factory-warehouse")
+    (:to :rfw/SeisanKotei)
     (:foreign-key :hataori-garment-loom/canonicalTargetId))
 
   (action :hataori-garment-loom/approve-cutting-plan
